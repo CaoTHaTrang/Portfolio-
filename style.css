@@ -83,105 +83,198 @@ body::after {
 
 /* =====================================================
    HEADER
+   FOREST GLASS NAVIGATION
 ===================================================== */
 
 .header {
+
     position: fixed;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     z-index: 1000;
 
     padding: 20px 0;
 
-    background: rgba(241, 238, 227, 0.88);
+    background:
+        rgba(28, 43, 25, 0.78);
 
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter:
+        blur(12px);
 
-    border-bottom: 1px solid rgba(115, 123, 98, 0.25);
+    backdrop-filter:
+        blur(12px);
+
+    border-bottom:
+        1px solid
+        rgba(164, 173, 120, 0.30);
+
 }
+
+
+/* =====================================================
+   NAV CONTAINER
+===================================================== */
 
 .nav-container {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
 }
 
+
+/* =====================================================
+   LOGO
+===================================================== */
+
 .logo {
-    color: #344638;
+
+    color: #E5E8D6;
+
     text-decoration: none;
 
-    font-family: "Montserrat", sans-serif;
+    font-family:
+        "Montserrat",
+        sans-serif;
+
     font-size: 20px;
+
     font-weight: 800;
+
     letter-spacing: 3px;
 
     text-shadow: none;
+
     transition: 0.3s;
+
 }
 
+
+/* =====================================================
+   LOGO DOT
+===================================================== */
+
 .logo-dot {
+
     display: inline-block;
 
     width: 7px;
+
     height: 7px;
 
-    background: #737B62;
+    background: #A4AD78;
+
     border-radius: 50%;
+
     margin-left: 5px;
 
     box-shadow: none;
+
 }
+
+
+/* =====================================================
+   LOGO HOVER
+===================================================== */
 
 .logo:hover {
-    color: #737B62;
+
+    color: #C5D29A;
+
     text-shadow: none;
+
 }
+
+
+/* =====================================================
+   NAVIGATION MENU
+===================================================== */
 
 .nav {
+
     display: flex;
+
     gap: 35px;
+
 }
 
+
+/* =====================================================
+   NAVIGATION LINK
+===================================================== */
+
 .nav a {
+
     position: relative;
 
-    color: #58684E;
+    color: #E5E8D6;
+
     text-decoration: none;
 
     font-size: 13px;
+
+    font-weight: 600;
+
     letter-spacing: 1px;
 
     transition: 0.3s;
+
 }
 
-.nav a:hover,
+
+/* =====================================================
+   NAVIGATION HOVER
+===================================================== */
+
+.nav a:hover {
+
+    color: #C5D29A;
+
+}
+
+
+/* =====================================================
+   ACTIVE NAVIGATION
+===================================================== */
+
 .nav a.active {
-    color: #344638;
+
+    color: #C5D29A;
+
 }
 
-.nav a::after {
+
+/* =====================================================
+   ACTIVE UNDERLINE
+===================================================== */
+
+.nav a.active::after {
+
     content: "";
 
     position: absolute;
-    left: 0;
+
     bottom: -8px;
 
-    width: 0;
-    height: 2px;
+    left: 0;
 
-    background: #737B62;
-
-    transition: 0.3s;
-}
-
-.nav a:hover::after,
-.nav a.active::after {
     width: 100%;
+
+    height: 1px;
+
+    background: #A4AD78;
+
+    box-shadow: none;
+
 }
-
-
-
 /* =====================================================
    HERO
 ===================================================== */

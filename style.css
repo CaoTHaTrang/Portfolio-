@@ -572,6 +572,7 @@ body::after {
 
 /* =====================================================
    PROJECT CARD
+   FOREST GLASS STYLE
 ===================================================== */
 
 .project-card {
@@ -581,13 +582,17 @@ body::after {
     border-radius: 16px;
 
     background:
-        rgba(10,10,15,0.65);
+        rgba(52, 72, 43, 0.65);
 
     border:
         1px solid
-        rgba(255,255,255,0.12);
+        rgba(164, 173, 120, 0.35);
 
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    backdrop-filter:
+        blur(12px);
 
     transition: 0.4s;
 
@@ -600,11 +605,11 @@ body::after {
         translateY(-10px);
 
     border-color:
-        rgba(255,61,141,0.6);
+        rgba(164, 173, 120, 0.70);
 
     box-shadow:
         0 20px 60px
-        rgba(0,0,0,0.5);
+        rgba(28, 43, 25, 0.35);
 
 }
 
@@ -628,8 +633,8 @@ body::after {
     background:
         linear-gradient(
             135deg,
-            rgba(255,61,141,0.25),
-            rgba(10,10,15,0.9)
+            rgba(104, 123, 73, 0.25),
+            rgba(28, 43, 25, 0.45)
         );
 
     overflow: hidden;
@@ -650,7 +655,7 @@ body::after {
     border-radius: 50%;
 
     background:
-        rgba(255,61,141,0.15);
+        rgba(164, 173, 120, 0.12);
 
     filter: blur(60px);
 
@@ -672,7 +677,9 @@ body::after {
     border-radius: 6px;
 
     background:
-        rgba(255,61,141,0.9);
+        rgba(104, 123, 73, 0.75);
+
+    color: #E5E8D6;
 
     font-size: 12px;
 
@@ -688,7 +695,7 @@ body::after {
     text-align: center;
 
     color:
-        rgba(255,255,255,0.6);
+        rgba(229, 232, 214, 0.75);
 
     font-size: 14px;
 
@@ -710,7 +717,7 @@ body::after {
 
 .project-category {
 
-    color: #ff3d8d;
+    color: #B8C38B;
 
     font-size: 11px;
 
@@ -723,6 +730,8 @@ body::after {
 
 .project-content h3 {
 
+    color: #E5E8D6;
+
     font-size: 24px;
 
     margin-bottom: 15px;
@@ -732,8 +741,7 @@ body::after {
 
 .project-content > p {
 
-    color:
-        rgba(255,255,255,0.62);
+    color: #D9DFC8;
 
     font-size: 14px;
 
@@ -766,12 +774,14 @@ body::after {
 
     border-radius: 20px;
 
+    background:
+        rgba(104, 123, 73, 0.18);
+
     border:
         1px solid
-        rgba(255,61,141,0.4);
+        rgba(164, 173, 120, 0.35);
 
-    color:
-        rgba(255,255,255,0.8);
+    color: #E5E8D6;
 
     font-size: 11px;
 
@@ -788,7 +798,7 @@ body::after {
 
     gap: 10px;
 
-    color: #ffffff;
+    color: #E5E8D6;
 
     text-decoration: none;
 
@@ -803,10 +813,9 @@ body::after {
 
 .case-study:hover {
 
-    color: #ff3d8d;
+    color: #B8C38B;
 
 }
-
 
 /* =====================================================
    SKILLS

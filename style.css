@@ -2,51 +2,27 @@
    GLOBAL
 ===================================================== */
 
-:root {
-
-    --home-bg: #F8F6ED;
-
-    --home-text: #26382B;
-
-    --home-secondary: #53634E;
-
-    --home-accent: #72836A;
-
-    --home-image:
-        url("images/background-tree.webp");
-
-    --home-image-position: 64% center;
-
-}
-
-
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
 }
 
 
 html {
-
     scroll-behavior: smooth;
-
-    scroll-padding-top: 90px;
-
 }
 
 
 body {
 
+    font-family:
+        "Montserrat",
+        sans-serif;
+
     background: #050507;
 
     color: #ffffff;
-
-    font-family: "Montserrat", sans-serif;
 
     line-height: 1.6;
 
@@ -54,223 +30,41 @@ body {
 
 
 /* =====================================================
-   HOME BACKGROUND
-   LIGHT CINEMATIC EDITORIAL
+   BACKGROUND WAVE
 ===================================================== */
 
-.hero {
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
 
-    position: relative;
-
-    isolation: isolate;
-
-    overflow: hidden;
-
-    min-height: 100vh;
-
-    min-height: 100svh;
-
-    background-color: var(--home-bg);
-
-    background-image:
-
-        /* Lớp 1: Ánh sáng kem từ trái sang phải */
-
-        linear-gradient(
-
-            90deg,
-
-            rgba(248, 246, 237, 1) 0%,
-
-            rgba(248, 246, 237, 0.99) 20%,
-
-            rgba(248, 246, 237, 0.96) 32%,
-
-            rgba(248, 246, 237, 0.84) 43%,
-
-            rgba(248, 246, 237, 0.52) 55%,
-
-            rgba(248, 246, 237, 0.18) 70%,
-
-            rgba(248, 246, 237, 0.02) 85%,
-
-            rgba(248, 246, 237, 0) 100%
-
-        ),
-
-        /* Lớp 2: Chuyển mềm phía dưới */
-
-        linear-gradient(
-
-            0deg,
-
-            rgba(248, 246, 237, 0.35) 0%,
-
-            rgba(248, 246, 237, 0) 25%,
-
-            rgba(248, 246, 237, 0) 100%
-
-        ),
-
-        /* Lớp 3: Ảnh cây gốc */
-
-        var(--home-image);
-
-
+    background-image: url("images/background-tree.webp");
     background-size: cover;
-
-    background-position:
-
-        center,
-
-        center,
-
-        var(--home-image-position);
-
+    background-position: center;
     background-repeat: no-repeat;
 
+    z-index: -2;
 }
 
 
-/* =====================================================
-   HOME CONTENT CONTRAST
-   Đảm bảo chữ đọc được trên nền sáng
-===================================================== */
+/* Lớp phủ sáng hơn */
 
-.hero-content {
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
 
-    position: relative;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 24, 18, 0.42) 0%,
+        rgba(15, 24, 18, 0.20) 45%,
+        rgba(15, 24, 18, 0.06) 100%
+    );
 
-    z-index: 2;
-
+    z-index: -1;
+    pointer-events: none;
 }
 
-
-.hero .eyebrow {
-
-    color: var(--home-secondary);
-
-}
-
-
-.hero .hero-description {
-
-    color: var(--home-secondary);
-
-}
-
-
-/* =====================================================
-   HOME NAME
-   Loại bỏ gradient chữ tối/hồng cũ
-===================================================== */
-
-.hero .name-small,
-
-.hero .name-main {
-
-    color: var(--home-text);
-
-    background: none;
-
-    -webkit-background-clip: initial;
-
-    background-clip: initial;
-
-    -webkit-text-fill-color: var(--home-text);
-
-    text-shadow: none;
-
-}
-
-
-.hero .name-main::after {
-
-    background: var(--home-accent);
-
-    box-shadow: none;
-
-}
-
-
-/* =====================================================
-   HOME BACKGROUND - TABLET
-===================================================== */
-
-@media (max-width: 1024px) {
-
-    .hero {
-
-        --home-image-position: 62% center;
-
-    }
-
-}
-
-
-/* =====================================================
-   HOME BACKGROUND - MOBILE
-===================================================== */
-
-@media (max-width: 600px) {
-
-    .hero {
-
-        min-height: 100svh;
-
-        padding-top: clamp(250px, 48vh, 350px);
-
-        padding-bottom: 60px;
-
-        align-items: flex-start;
-
-
-        background-image:
-
-            /* Chuyển sáng từ ảnh xuống nội dung */
-
-            linear-gradient(
-
-                180deg,
-
-                rgba(248, 246, 237, 0.05) 0%,
-
-                rgba(248, 246, 237, 0.12) 20%,
-
-                rgba(248, 246, 237, 0.50) 35%,
-
-                rgba(248, 246, 237, 0.90) 48%,
-
-                rgba(248, 246, 237, 1) 60%,
-
-                rgba(248, 246, 237, 1) 100%
-
-            ),
-
-            /* Ảnh cây */
-
-            var(--home-image);
-
-
-        background-size:
-
-            100% 100%,
-
-            auto 55%;
-
-
-        background-position:
-
-            center,
-
-            60% top;
-
-
-        background-repeat: no-repeat;
-
-    }
-
-}
 /* =====================================================
    CONTAINER
 ===================================================== */
@@ -287,283 +81,167 @@ body {
 
 
 /* =====================================================
-   HEADER & NAVIGATION
-   LIGHT NATURAL EDITORIAL
+   HEADER
 ===================================================== */
 
 .header {
+
     position: fixed;
+
     top: 0;
+
     left: 0;
+
     width: 100%;
+
     z-index: 1000;
 
-    padding: 18px 0;
+    padding: 20px 0;
 
-    background: rgba(248, 246, 239, 0.94);
+    background:
+        rgba(5, 5, 8, 0.45);
 
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px);
 
-    border-bottom: 1px solid rgba(82, 99, 78, 0.18);
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
 
-    transition:
-        background 0.3s ease,
-        box-shadow 0.3s ease;
 }
 
-
-/* =====================================================
-   HEADER CONTAINER
-===================================================== */
 
 .nav-container {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
 
-    min-height: 34px;
-    gap: 32px;
 }
 
-
-/* =====================================================
-   LOGO
-===================================================== */
 
 .logo {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
 
-    color: #263A2D;
+    color: #ffffff;
+
     text-decoration: none;
 
-    font-family: "Montserrat", sans-serif;
+    font-family:
+        "Montserrat",
+        sans-serif;
+
     font-size: 20px;
+
     font-weight: 800;
 
-    letter-spacing: 2.5px;
-    line-height: 1.2;
+    letter-spacing: 3px;
 
-    text-shadow: none;
+    text-shadow:
 
-    transition: color 0.3s ease;
+        0 0 10px
+        rgba(255,61,141,0.35);
+
+    transition: 0.3s;
+
 }
 
-.logo:hover {
-    color: #52634E;
-    text-shadow: none;
-}
-
-
-/* =====================================================
-   LOGO DOT
-===================================================== */
 
 .logo-dot {
+
     display: inline-block;
 
     width: 7px;
+
     height: 7px;
+
+    background: #ff3d8d;
+
+    border-radius: 50%;
 
     margin-left: 5px;
 
-    background: #71836A;
-    border-radius: 50%;
+    box-shadow:
 
-    box-shadow: none;
+        0 0 8px
+        rgba(255,61,141,0.9),
 
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease;
+        0 0 18px
+        rgba(255,61,141,0.6);
+
 }
+.logo:hover {
 
-.logo:hover .logo-dot {
-    background: #263A2D;
-    transform: scale(1.15);
+    color: #ff3d8d;
+
+    text-shadow:
+
+        0 0 10px
+        rgba(255,61,141,0.8),
+
+        0 0 25px
+        rgba(255,61,141,0.5);
+
 }
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
 
 .nav {
-    display: flex;
-    align-items: center;
 
-    gap: clamp(18px, 3vw, 38px);
+    display: flex;
+
+    gap: 35px;
+
 }
+
 
 .nav a {
+
     position: relative;
-    display: inline-flex;
-    align-items: center;
 
-    padding: 8px 0;
+    color: #ffffff;
 
-    color: #52634E;
     text-decoration: none;
 
-    font-family: "Montserrat", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
 
     letter-spacing: 1px;
-    line-height: 1.4;
 
-    white-space: nowrap;
+    transition: 0.3s;
 
-    transition: color 0.3s ease;
 }
 
-
-/* =====================================================
-   NAVIGATION HOVER & ACTIVE
-===================================================== */
 
 .nav a:hover,
 .nav a.active {
-    color: #263A2D;
+
+    color: #ff3d8d;
+
 }
 
-.nav a.active {
-    font-weight: 700;
-}
-
-
-/* =====================================================
-   UNDERLINE ANIMATION
-===================================================== */
 
 .nav a::after {
+
     content: "";
 
     position: absolute;
-    left: 0;
-    bottom: 1px;
 
-    width: 100%;
+    left: 0;
+
+    bottom: -8px;
+
+    width: 0;
+
     height: 2px;
 
-    background: #71836A;
-    border-radius: 2px;
+    background: #ff3d8d;
 
-    transform: scaleX(0);
-    transform-origin: left center;
+    transition: 0.3s;
 
-    transition: transform 0.3s ease;
 }
+
 
 .nav a:hover::after,
 .nav a.active::after {
-    transform: scaleX(1);
-}
 
-
-/* =====================================================
-   KEYBOARD FOCUS
-===================================================== */
-
-.logo:focus-visible,
-.nav a:focus-visible {
-    outline: 2px solid #71836A;
-    outline-offset: 5px;
-    border-radius: 2px;
-}
-
-
-/* =====================================================
-   RESPONSIVE — TABLET
-===================================================== */
-
-@media (max-width: 900px) {
-
-    .nav-container {
-        gap: 20px;
-    }
-
-    .nav {
-        gap: 20px;
-    }
-
-    .logo {
-        font-size: 18px;
-        letter-spacing: 2px;
-    }
-
-    .nav a {
-        font-size: 11px;
-        letter-spacing: 0.7px;
-    }
-
-}
-
-
-/* =====================================================
-   RESPONSIVE — MOBILE
-   WRAPPING NAVIGATION
-===================================================== */
-
-@media (max-width: 600px) {
-
-    .header {
-        padding: 12px 0;
-    }
-
-    .nav-container {
-        flex-direction: column;
-        align-items: flex-start;
-
-        gap: 10px;
-    }
-
-    .logo {
-        font-size: 17px;
-        letter-spacing: 2px;
-    }
-
-    .logo-dot {
-        width: 6px;
-        height: 6px;
-    }
-
-    .nav {
-        width: 100%;
-
-        flex-wrap: wrap;
-
-        gap: 6px 16px;
-    }
-
-    .nav a {
-        padding: 5px 0;
-
-        font-size: 10px;
-        letter-spacing: 0.5px;
-    }
-
-    .nav a::after {
-        bottom: 0;
-    }
-
-}
-
-
-/* =====================================================
-   REDUCED MOTION
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .header,
-    .logo,
-    .logo-dot,
-    .nav a,
-    .nav a::after {
-        transition: none;
-    }
+    width: 100%;
 
 }
 

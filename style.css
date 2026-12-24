@@ -1294,3 +1294,282 @@ footer {
     }
 
 }
+
+
+/* =====================================================
+   HOME HOTFIX
+   FIX BACKGROUND & TEXT CONTRAST
+   ===================================================== */
+
+/* 1. BẢNG MÀU NỀN DỊU MẮT */
+
+:root {
+    --home-bg: #EDE9DD;
+    --home-text: #26382B;
+    --home-secondary: #43543F;
+    --home-accent: #65765D;
+    --home-image: url("images/background-tree.webp");
+}
+
+
+/* 2. LOẠI BỎ NỀN TỐI TOÀN TRANG */
+
+body {
+    background: #EDE9DD;
+    color: #26382B;
+}
+
+/* Tắt các lớp phủ nền toàn trang cũ nếu còn */
+
+body::before,
+body::after {
+    display: none;
+}
+
+
+/* 3. HEADER - NỀN KEM DỊU */
+
+.header {
+    background: rgba(237, 233, 221, 0.96);
+    border-bottom: 1px solid rgba(67, 84, 63, 0.18);
+}
+
+.logo {
+    color: #26382B;
+    text-shadow: none;
+}
+
+.nav a {
+    color: #43543F;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #26382B;
+}
+
+
+/* 4. HOME BACKGROUND - DESKTOP */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-color: #EDE9DD;
+
+    background-image:
+
+        /* Lớp kem bên trái - giảm độ phủ */
+
+        linear-gradient(
+            90deg,
+            rgba(237, 233, 221, 1) 0%,
+            rgba(237, 233, 221, 0.98) 12%,
+            rgba(237, 233, 221, 0.94) 23%,
+            rgba(237, 233, 221, 0.84) 34%,
+            rgba(237, 233, 221, 0.64) 45%,
+            rgba(237, 233, 221, 0.35) 57%,
+            rgba(237, 233, 221, 0.10) 70%,
+            rgba(237, 233, 221, 0) 82%
+        ),
+
+        /* Chuyển nhẹ phía dưới */
+
+        linear-gradient(
+            0deg,
+            rgba(237, 233, 221, 0.22) 0%,
+            rgba(237, 233, 221, 0) 30%
+        ),
+
+        /* Ảnh cây gốc */
+
+        url("images/background-tree.webp");
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        cover;
+
+    background-position:
+        center,
+        center,
+        65% center;
+
+    background-repeat: no-repeat;
+}
+
+
+/* 5. NỘI DUNG HOME */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .eyebrow {
+    color: #43543F;
+    text-shadow: none;
+}
+
+.hero .hero-description,
+.hero .hero-content > p:not(.eyebrow) {
+    color: #43543F;
+    text-shadow: none;
+}
+
+
+/* 6. TÊN HA TRANG - BỎ HIỆU ỨNG LÓA */
+
+.hero .name-small,
+.hero .name-main {
+    color: #26382B;
+
+    background: none;
+
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+
+    -webkit-text-fill-color: #26382B;
+
+    text-shadow: none;
+    filter: none;
+}
+
+.hero .name-main::after {
+    background: #65765D;
+    box-shadow: none;
+}
+
+
+/* 7. NÚT VIEW MY PROJECTS */
+
+.hero .btn-primary {
+    background: #43543F;
+    color: #FFFFFF;
+    border: 1px solid #43543F;
+    box-shadow: none;
+}
+
+.hero .btn-primary:hover {
+    background: #26382B;
+    border-color: #26382B;
+    color: #FFFFFF;
+
+    box-shadow: 0 8px 22px rgba(38, 56, 43, 0.18);
+}
+
+
+/* 8. NÚT GITHUB */
+
+.hero .btn-outline {
+    color: #26382B;
+
+    border: 1px solid #65765D;
+
+    background: rgba(237, 233, 221, 0.72);
+
+    box-shadow: none;
+}
+
+.hero .btn-outline:hover {
+    color: #FFFFFF;
+
+    background: #43543F;
+    border-color: #43543F;
+}
+
+
+/* 9. RESPONSIVE - TABLET */
+
+@media (max-width: 1024px) {
+
+    .hero {
+        background-position:
+            center,
+            center,
+            62% center;
+    }
+
+}
+
+
+/* 10. RESPONSIVE - MOBILE */
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+
+        padding-top: clamp(240px, 43vh, 330px);
+        padding-bottom: 65px;
+
+        align-items: flex-start;
+
+        background-color: #EDE9DD;
+
+        background-image:
+
+            /* Chuyển ảnh sang nền kem */
+
+            linear-gradient(
+                180deg,
+                rgba(237, 233, 221, 0.02) 0%,
+                rgba(237, 233, 221, 0.08) 17%,
+                rgba(237, 233, 221, 0.30) 30%,
+                rgba(237, 233, 221, 0.68) 43%,
+                rgba(237, 233, 221, 0.94) 54%,
+                rgba(237, 233, 221, 1) 63%,
+                rgba(237, 233, 221, 1) 100%
+            ),
+
+            /* Ảnh cây phía trên */
+
+            url("images/background-tree.webp");
+
+        background-size:
+            100% 100%,
+            auto 60%;
+
+        background-position:
+            center,
+            60% top;
+
+        background-repeat: no-repeat;
+    }
+
+    .hero .name-small,
+    .hero .name-main {
+        font-size: clamp(60px, 13vw, 95px);
+    }
+
+    .hero .eyebrow {
+        margin-bottom: 22px;
+    }
+
+    .hero .btn-primary,
+    .hero .btn-outline {
+        box-shadow: none;
+    }
+
+}
+
+
+/* 11. MÀN HÌNH RẤT NHỎ */
+
+@media (max-width: 380px) {
+
+    .hero {
+        padding-top: 230px;
+    }
+
+    .hero .name-small,
+    .hero .name-main {
+        font-size: 58px;
+    }
+
+}

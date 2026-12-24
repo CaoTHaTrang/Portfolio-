@@ -226,9 +226,10 @@ body::after {
 }
 
 
+
 .eyebrow {
 
-    color: #ff3d8d;
+    color: #737B62;
 
     font-size: 13px;
 
@@ -274,23 +275,17 @@ body::after {
 
     letter-spacing: -3px;
 
-    background:
-        linear-gradient(
-            180deg,
-            #ffffff 0%,
-            #ffd7e8 45%,
-            #ff3d8d 100%
-        );
+    color: #58684E;
 
-    -webkit-background-clip: text;
+    background: none;
 
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: border-box;
 
-    background-clip: text;
+    -webkit-text-fill-color: #58684E;
 
-    text-shadow:
-        0 10px 40px
-        rgba(255, 61, 141, 0.25);
+    background-clip: border-box;
+
+    text-shadow: none;
 
 }
 
@@ -309,30 +304,22 @@ body::after {
 
     letter-spacing: -4px;
 
-    color: #ffffff;
+    color: #344638;
 
-    background:
-        linear-gradient(
-            180deg,
-            #ffffff 0%,
-            #ffd7e8 45%,
-            #ff3d8d 100%
-        );
+    background: none;
 
-    -webkit-background-clip: text;
+    -webkit-background-clip: border-box;
 
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: #344638;
 
-    background-clip: text;
+    background-clip: border-box;
 
-    text-shadow:
-        0 10px 40px
-        rgba(255, 61, 141, 0.25);
+    text-shadow: none;
 
 }
 
 
-/* đường hồng bên dưới */
+/* Đường olive bên dưới tên */
 
 .name-main::after {
 
@@ -346,13 +333,12 @@ body::after {
 
     margin-top: 18px;
 
-    background: #ff3d8d;
+    background: #737B62;
 
-    box-shadow:
-        0 0 15px
-        rgba(255,61,141,0.8);
+    box-shadow: none;
 
 }
+
 
 /* =====================================================
    BUTTONS

@@ -1,43 +1,276 @@
 /* =====================================================
    GLOBAL
 ===================================================== */
-/* =====================================================
-   GLOBAL
-===================================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+:root {
 
-html {
-    scroll-behavior: smooth;
-}
+    --home-bg: #F8F6ED;
 
-body {
-    margin: 0;
-    font-family: "Montserrat", sans-serif;
-    line-height: 1.6;
-    color: #ffffff;
+    --home-text: #26382B;
 
-    background-color: #050507;
+    --home-secondary: #53634E;
 
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(15, 24, 18, 0.58) 0%,
-            rgba(15, 24, 18, 0.30) 45%,
-            rgba(15, 24, 18, 0.12) 100%
-        ),
+    --home-accent: #72836A;
+
+    --home-image:
         url("images/background-tree.webp");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    --home-image-position: 64% center;
+
 }
 
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 90px;
+
+}
+
+
+body {
+
+    background: #050507;
+
+    color: #ffffff;
+
+    font-family: "Montserrat", sans-serif;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   HOME BACKGROUND
+   LIGHT CINEMATIC EDITORIAL
+===================================================== */
+
+.hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-height: 100vh;
+
+    min-height: 100svh;
+
+    background-color: var(--home-bg);
+
+    background-image:
+
+        /* Lớp 1: Ánh sáng kem từ trái sang phải */
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(248, 246, 237, 1) 0%,
+
+            rgba(248, 246, 237, 0.99) 20%,
+
+            rgba(248, 246, 237, 0.96) 32%,
+
+            rgba(248, 246, 237, 0.84) 43%,
+
+            rgba(248, 246, 237, 0.52) 55%,
+
+            rgba(248, 246, 237, 0.18) 70%,
+
+            rgba(248, 246, 237, 0.02) 85%,
+
+            rgba(248, 246, 237, 0) 100%
+
+        ),
+
+        /* Lớp 2: Chuyển mềm phía dưới */
+
+        linear-gradient(
+
+            0deg,
+
+            rgba(248, 246, 237, 0.35) 0%,
+
+            rgba(248, 246, 237, 0) 25%,
+
+            rgba(248, 246, 237, 0) 100%
+
+        ),
+
+        /* Lớp 3: Ảnh cây gốc */
+
+        var(--home-image);
+
+
+    background-size: cover;
+
+    background-position:
+
+        center,
+
+        center,
+
+        var(--home-image-position);
+
+    background-repeat: no-repeat;
+
+}
+
+
+/* =====================================================
+   HOME CONTENT CONTRAST
+   Đảm bảo chữ đọc được trên nền sáng
+===================================================== */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.hero .eyebrow {
+
+    color: var(--home-secondary);
+
+}
+
+
+.hero .hero-description {
+
+    color: var(--home-secondary);
+
+}
+
+
+/* =====================================================
+   HOME NAME
+   Loại bỏ gradient chữ tối/hồng cũ
+===================================================== */
+
+.hero .name-small,
+
+.hero .name-main {
+
+    color: var(--home-text);
+
+    background: none;
+
+    -webkit-background-clip: initial;
+
+    background-clip: initial;
+
+    -webkit-text-fill-color: var(--home-text);
+
+    text-shadow: none;
+
+}
+
+
+.hero .name-main::after {
+
+    background: var(--home-accent);
+
+    box-shadow: none;
+
+}
+
+
+/* =====================================================
+   HOME BACKGROUND - TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .hero {
+
+        --home-image-position: 62% center;
+
+    }
+
+}
+
+
+/* =====================================================
+   HOME BACKGROUND - MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .hero {
+
+        min-height: 100svh;
+
+        padding-top: clamp(250px, 48vh, 350px);
+
+        padding-bottom: 60px;
+
+        align-items: flex-start;
+
+
+        background-image:
+
+            /* Chuyển sáng từ ảnh xuống nội dung */
+
+            linear-gradient(
+
+                180deg,
+
+                rgba(248, 246, 237, 0.05) 0%,
+
+                rgba(248, 246, 237, 0.12) 20%,
+
+                rgba(248, 246, 237, 0.50) 35%,
+
+                rgba(248, 246, 237, 0.90) 48%,
+
+                rgba(248, 246, 237, 1) 60%,
+
+                rgba(248, 246, 237, 1) 100%
+
+            ),
+
+            /* Ảnh cây */
+
+            var(--home-image);
+
+
+        background-size:
+
+            100% 100%,
+
+            auto 55%;
+
+
+        background-position:
+
+            center,
+
+            60% top;
+
+
+        background-repeat: no-repeat;
+
+    }
+
+}
 /* =====================================================
    CONTAINER
 ===================================================== */

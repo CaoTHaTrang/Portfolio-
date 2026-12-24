@@ -42,7 +42,8 @@ body::before {
     inset: 0;
 
     background-image:
-        url("images/background.jpg");
+
+url("images/background-tree.webp");
 
     background-size: cover;
 

@@ -433,7 +433,6 @@ body::after {
 }
 
 
-
 /* =====================================================
    BUTTONS
 ===================================================== */
@@ -472,11 +471,9 @@ body::after {
 
 .btn-primary {
 
-    background: #687B49;
+    background: #ff3d8d;
 
-    color: #E5E8D6;
-
-    border: 1px solid #687B49;
+    color: #ffffff;
 
 }
 
@@ -485,41 +482,35 @@ body::after {
 
     transform: translateY(-3px);
 
-    background: #7D905B;
-
-    border-color: #A4AD78;
-
     box-shadow:
         0 10px 30px
-        rgba(28,43,25,0.35);
+        rgba(255,61,141,0.3);
 
 }
 
 
 .btn-outline {
 
-    color: #E5E8D6;
+    color: #ffffff;
 
     border:
         1px solid
-        rgba(164,173,120,0.45);
+        rgba(255,255,255,0.3);
 
     background:
-        rgba(52,72,43,0.25);
+        rgba(255,255,255,0.03);
 
 }
 
 
 .btn-outline:hover {
 
-    border-color: #A4AD78;
+    border-color: #ff3d8d;
 
-    color: #B8C38B;
-
-    background:
-        rgba(104,123,73,0.20);
+    color: #ff3d8d;
 
 }
+
 
 /* =====================================================
    SECTIONS

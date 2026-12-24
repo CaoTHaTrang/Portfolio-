@@ -54,12 +54,12 @@ body::after {
     position: fixed;
     inset: 0;
 
-    background: linear-gradient(
-        90deg,
-        rgba(15, 24, 18, 0.42) 0%,
-        rgba(15, 24, 18, 0.20) 45%,
-        rgba(15, 24, 18, 0.06) 100%
-    );
+   background: linear-gradient(
+    90deg,
+    rgba(250, 248, 243, 0.95) 0%,
+    rgba(250, 248, 243, 0.55) 50%,
+    rgba(250, 248, 243, 0.10) 100%
+);
 
     z-index: -1;
     pointer-events: none;

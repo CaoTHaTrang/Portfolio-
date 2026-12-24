@@ -686,20 +686,27 @@ body::after {
 }
 
 
-.image-placeholder {
+/* =====================================================
+   PROJECT PREVIEW IMAGE
+===================================================== */
 
-    position: relative;
+.project-preview {
 
-    z-index: 2;
+    position: absolute;
 
-    text-align: center;
+    top: 0;
 
-    color:
-        rgba(229, 232, 214, 0.75);
+    left: 0;
 
-    font-size: 14px;
+    width: 100%;
 
-    letter-spacing: 2px;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    display: block;
 
 }
 

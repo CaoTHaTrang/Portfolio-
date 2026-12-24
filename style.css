@@ -697,6 +697,7 @@ body::after {
    PROJECT PREVIEW IMAGE
 ===================================================== */
 
+
 .project-preview {
 
     position: absolute;
@@ -715,11 +716,12 @@ body::after {
 
     display: block;
 
-    padding: 12px;
+    padding: 2px;
 
     z-index: 1;
 
 }
+
 
 /* =====================================================
    PROJECT CONTENT

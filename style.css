@@ -56,29 +56,22 @@ url("images/background-tree.webp");
 }
 
 
-/* lớp phủ tối để chữ dễ đọc */
+/* Lớp phủ sáng hơn */
 
 body::after {
-
     content: "";
-
     position: fixed;
-
     inset: 0;
 
-    background:
-
-        linear-gradient(
-            90deg,
-            rgba(3,3,6,0.82) 0%,
-            rgba(3,3,6,0.55) 45%,
-            rgba(3,3,6,0.35) 100%
-        );
+    background: linear-gradient(
+        90deg,
+        rgba(15, 24, 18, 0.58) 0%,
+        rgba(15, 24, 18, 0.30) 45%,
+        rgba(15, 24, 18, 0.12) 100%
+    );
 
     z-index: -1;
-
     pointer-events: none;
-
 }
 
 /* =====================================================
